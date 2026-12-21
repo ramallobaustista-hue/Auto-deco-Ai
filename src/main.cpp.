@@ -1,0 +1,39 @@
+
+#include <Geode/Geode.hpp>
+#include <Geode/modify/MenuLayer.hpp>
+
+using namespace geode::prelude;
+
+class $modify(AutoDecoMenu, MenuLayer) {
+    bool init() {
+        if (!MenuLayer::init()) {
+            return false;
+        }
+
+        auto sprite = ButtonSprite::create("AI");
+
+        auto button = CCMenuItemSpriteExtra::create(
+            sprite,
+            this,
+            menu_selector(AutoDecoMenu::onAutoDeco)
+        );
+
+        auto menu = this->getChildByID("bottom-menu");
+
+        if (menu) {
+            menu->addChild(button);
+            button->setID("auto-deco-ai-button"_spr);
+            menu->updateLayout();
+        }
+
+        return true;
+    }
+
+    void onAutoDeco(CCObject*) {
+        FLAlertLayer::create(
+            "Auto Deco AI",
+            "Welcome! Automatic decoration is coming soon.",
+            "OK"
+        )->show();
+    }
+};
