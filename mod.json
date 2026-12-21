@@ -1,0 +1,12 @@
+
+{
+  "geode": "v6.1.0",
+  "gd": {
+    "android": "2.2091"
+  },
+  "id": "ramallobaustista.autodecoai",
+  "name": "Auto Deco AI",
+  "version": "v0.1.0",
+  "developer": "ramallobaustista-hue",
+  "description": "AI-powered automatic level decoration for Geometry Dash."
+}
