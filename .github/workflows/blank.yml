@@ -1,0 +1,29 @@
+
+name: Compilar Auto Deco AI
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "**"
+
+jobs:
+  build:
+    name: Compilar para Android
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v7
+
+      - name: Compilar el mod
+        id: build
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          target: Android64
+
+      - name: Guardar el archivo compilado
+        uses: actions/upload-artifact@v7
+        with:
+          name: Auto-Deco-AI
+          path: ${{ steps.build.outputs.build-output }}
